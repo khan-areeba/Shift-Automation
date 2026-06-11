@@ -1,0 +1,16 @@
+{
+  "name": "shift-automation",
+  "version": "1.0.0",
+  "description": "Modern employee shift scheduling web application with automation system",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install",
+    "start": "concurrently \"npm start --prefix server\" \"npm start --prefix client\"",
+    "server": "npm start --prefix server",
+    "client": "npm start --prefix client",
+    "build": "cd client && npm run build"
+  },
+  "dependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
