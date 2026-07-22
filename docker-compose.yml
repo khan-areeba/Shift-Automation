@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./server
+    container_name: shift-backend
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./client
+    container_name: shift-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
